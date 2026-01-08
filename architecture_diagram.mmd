@@ -1,0 +1,12 @@
+graph TD
+    A[Agendador] --> B(Módulo de Coleta de Dados)
+    B --> C{APIs Meta Ads & Google Ads}
+    C --> D[Dados Brutos]
+    D --> E(Módulo de Processamento de Dados)
+    E --> F[Dados Processados]
+    F --> G(Módulo de Regras e Alertas)
+    G --> H{Regras de Alerta}
+    H -- Alerta Disparado --> I(Módulo de Notificação)
+    I --> J[Canais de Notificação]
+    K[Módulo de Configuração] -- Credenciais & Configs --> B
+    K -- Limites & Regras --> G
