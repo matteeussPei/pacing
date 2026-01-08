@@ -23,3 +23,18 @@ class Config:
     MONTHLY_BUDGET_LIMIT = float(os.getenv('MONTHLY_BUDGET_LIMIT', 10000.0))
     PACING_THRESHOLD_UNDER = float(os.getenv('PACING_THRESHOLD_UNDER', 0.8))
     PACING_THRESHOLD_OVER = float(os.getenv('PACING_THRESHOLD_OVER', 1.2))
+
+    # Notifications - Microsoft Teams (Incoming Webhook)
+    TEAMS_WEBHOOK_URL = os.getenv('TEAMS_WEBHOOK_URL')
+    TEAMS_USE_CARD = os.getenv('TEAMS_USE_CARD', 'true').lower() in ['1', 'true', 'yes']
+    TEAMS_CARD_TITLE = os.getenv('TEAMS_CARD_TITLE', 'Alertas de Pacing e Performance')
+    TEAMS_DASHBOARD_URL = os.getenv('TEAMS_DASHBOARD_URL')
+
+    # Notifications - Email (SMTP)
+    EMAIL_SMTP_HOST = os.getenv('EMAIL_SMTP_HOST')
+    EMAIL_SMTP_PORT = int(os.getenv('EMAIL_SMTP_PORT', '587'))
+    EMAIL_SMTP_USER = os.getenv('EMAIL_SMTP_USER')
+    EMAIL_SMTP_PASSWORD = os.getenv('EMAIL_SMTP_PASSWORD')
+    EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'true').lower() in ['1', 'true', 'yes']
+    EMAIL_FROM = os.getenv('EMAIL_FROM')
+    EMAIL_TO = [e.strip() for e in os.getenv('EMAIL_TO', '').split(',') if e.strip()]
